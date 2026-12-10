@@ -158,7 +158,7 @@ export default function Home() {
                     aria-label='Potraga'
                     className='quest-title flex items-center justify-center gap-2 text-5xl leading-tight font-extrabold tracking-tight sm:text-6xl'
                 >
-                    <SherlockSVG2 mirrored direction="clockwise" />
+                    {/* <SherlockSVG2 mirrored direction="clockwise" /> */}
                     <span className='quest-title-text'>
                         {"Potraga".split("").map((letter, index) => (
                             <span
@@ -170,7 +170,7 @@ export default function Home() {
                             </span>
                         ))}
                     </span>
-                    <SherlockSVG2 direction="counterclockwise" />
+                    {/* <SherlockSVG2 direction="counterclockwise" /> */}
                 </h1>
             </header>
 
