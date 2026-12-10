@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
     /* config options here */
     output: "export",
-    basePath: "/potragav2",
+    basePath: process.env.GITHUB_ACTIONS === "true" ? "/potragav2" : "",
     experimental: {
         agentFeedback: true,
     },
