@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"  # Промените на верзију Node-а коју користите локално
+          node-version: "24"  # Промените на верзију Node-а коју користите локално
 
       - name: Install dependencies
         run: npm ci  # Ако користите yarn или pnpm, промените у yarn install / pnpm install
