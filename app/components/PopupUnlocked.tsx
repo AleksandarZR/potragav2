@@ -72,7 +72,7 @@ export default function QuestPopup({ open, squareNumber, question, initialValue,
                     />
                     {error && <p className='mt-2 text-sm text-rose-300' role='alert'>{error}</p>}
 
-                    <div className='mt-6 flex justify-end gap-3'>
+                    <div className='mt-6 flex justify-between gap-1 md:gap-3'>
                         <button
                             type='button'
                             onClick={onCancel}
