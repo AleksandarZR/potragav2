@@ -87,7 +87,7 @@ export default function Home() {
 
     return (
         <div className='relative flex min-h-screen flex-col items-center overflow-hidden px-4 py-10 sm:py-14'>
-            <div className='absolute inset-0 bg-[linear-gradient(120deg,#fbbf24,#fcd34d,#fde68a,#f59e0b,#fef3c7,#fbbf24)] bg-[length:400%_400%] animate-[gradientFlow_18s_ease_infinite]' />
+            <div className='absolute inset-0 quest-background' />
             <div className='absolute inset-0 overflow-hidden'>
                 <div className='absolute -top-24 -left-24 h-96 w-96 rounded-full bg-amber-400/70 blur-3xl animate-[drift_14s_ease-in-out_infinite]' />
                 <div className='absolute top-1/3 -right-24 h-[28rem] w-[28rem] rounded-full bg-yellow-500/60 blur-3xl animate-[drift_18s_ease-in-out_infinite_reverse]' />

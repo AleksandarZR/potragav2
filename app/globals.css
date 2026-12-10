@@ -111,6 +111,12 @@
     }
 }
 
+.quest-background {
+    background-image: linear-gradient(120deg, #fbbf24, #fcd34d, #fde68a, #f59e0b, #fef3c7, #fbbf24);
+    background-size: 400% 400%;
+    animation: gradientFlow 18s ease infinite;
+}
+
 @keyframes fadeUp {
     from {
         opacity: 0;
