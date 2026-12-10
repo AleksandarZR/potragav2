@@ -1,27 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
 
 interface QuestPopupProps {
     open: boolean;
     squareNumber: number | null;
+    question: string;
     initialValue: string;
-    onConfirm: (value: string) => void;
+    onConfirm: (value: string) => boolean;
     onCancel: () => void;
 }
 
-export default function QuestPopup({ open, squareNumber, initialValue, onConfirm, onCancel }: QuestPopupProps) {
+export default function QuestPopup({ open, squareNumber, question, initialValue, onConfirm, onCancel }: QuestPopupProps) {
     const [value, setValue] = useState(initialValue);
-
-    useEffect(() => {
-        if (open) setValue(initialValue);
-    }, [open, initialValue]);
+    const [error, setError] = useState<string | null>(null);
 
     if (!open || squareNumber === null) return null;
 
+    const handleConfirm = () => {
+        setError(onConfirm(value) ? null : "Netačan odgovor. Pokušaj ponovo.");
+    };
+
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === "Enter") onConfirm(value);
+        if (e.key === "Enter") handleConfirm();
         if (e.key === "Escape") onCancel();
     };
 
@@ -54,17 +56,21 @@ export default function QuestPopup({ open, squareNumber, initialValue, onConfirm
                     <h2 className='bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-xl font-bold text-transparent'>
                         Square {squareNumber}
                     </h2>
-                    <p className='mt-1 text-sm text-indigo-200/80'>Enter text for this square.</p>
+                    <p className='mt-1 text-sm text-indigo-200/80'>{question}</p>
 
                     <input
                         type='text'
                         autoFocus
                         value={value}
-                        onChange={(e) => setValue(e.target.value)}
+                        onChange={(e) => {
+                            setValue(e.target.value);
+                            setError(null);
+                        }}
                         onKeyDown={handleKeyDown}
                         placeholder='Type something...'
                         className='mt-4 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-white placeholder-indigo-300/50 shadow-inner backdrop-blur transition-all duration-200 outline-none focus:border-fuchsia-400/60 focus:bg-white/15 focus:ring-2 focus:ring-fuchsia-400/40'
                     />
+                    {error && <p className='mt-2 text-sm text-rose-300' role='alert'>{error}</p>}
 
                     <div className='mt-6 flex justify-end gap-3'>
                         <button
@@ -76,7 +82,7 @@ export default function QuestPopup({ open, squareNumber, initialValue, onConfirm
                         </button>
                         <button
                             type='button'
-                            onClick={() => onConfirm(value)}
+                            onClick={handleConfirm}
                             className='rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-2 text-sm font-bold text-white shadow-[0_6px_20px_-4px_rgba(251,146,60,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-md active:translate-y-0'
                         >
                             OK

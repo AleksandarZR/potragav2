@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { Crown } from "lucide-react";
 import QuestPopupUnlocked from "@/app/components/QuestPopupUnlocked";
 import ResetButton from "@/app/components/ResetButton";
@@ -11,8 +11,11 @@ import { State } from "@/app/enums/State";
 import QuestPopupSolved from "./components/QuestPopupSolved";
 
 export default function Home() {
+    const [questData, setQuestData] = useState(data);
     const [activeSquare, setActiveSquare] = useState<number | null>(null);
     const [activeSquareState, setActiveSquareState] = useState<State | null>(null);
+
+    const activeQuest = questData.find((item) => item.id === activeSquare);
 
     // const load = useCallback(async () => {
     //     const { data, error } = await getSupabase().from("squares").select("number, text");
@@ -25,18 +28,33 @@ export default function Home() {
     //     load();
     // }, [load]);
 
-    const handleConfirm = async (value: string) => {
-        // if (activeSquare === null) return;
-        // const num = activeSquare;
-        // setActiveSquare(null);
-        // setSaving(true);
-        // setTexts((prev) => ({ ...prev, [num]: value }));
-        // const { error } = await getSupabase().from("squares").upsert({ number: num, text: value });
-        // if (error) {
-        //     setTexts((prev) => ({ ...prev, [num]: prev[num] ?? "" }));
-        //     await load();
-        // }
-        // setSaving(false);
+    const handleConfirm = (value: string) => {
+        if (activeSquare === null || activeSquareState !== State.UNLOCKED) return false;
+
+        const activeIndex = questData.findIndex((item) => item.id === activeSquare);
+        const currentQuest = questData[activeIndex];
+        const normalizedAnswer = value.trim().toLowerCase();
+
+        if (
+            !currentQuest ||
+            !currentQuest.answerExpected.some((answer) => answer.trim().toLowerCase() === normalizedAnswer)
+        ) {
+            return false;
+        }
+
+        const nextQuestId = questData[activeIndex + 1]?.id;
+        setQuestData((currentData) =>
+            currentData.map((item) => {
+                if (item.id === activeSquare) return { ...item, state: State.SOLVED };
+                if (item.id === nextQuestId && item.state === State.LOCKED) {
+                    return { ...item, state: State.UNLOCKED };
+                }
+                return item;
+            }),
+        );
+        setActiveSquare(null);
+        setActiveSquareState(null);
+        return true;
     };
 
     const handleReset = async () => {
@@ -74,17 +92,15 @@ export default function Home() {
 
             <main className='relative z-10 w-full max-w-3xl flex-1'>
                 <div className='grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5 lg:grid-cols-5'>
-                    {data.map((item) => (
+                    {questData.map((item) => (
                         <QuestSquare
                             key={item.id}
                             number={item.id}
                             index={item.id}
-                            onClick={(state) => {
+                            onClick={() => {
                                 setActiveSquare(item.id);
                                 setActiveSquareState(item.state);
                             }}
-                            answerExpected={item.answerExpected}
-                            question={item.question}
                             solvedValue={item.solvedValue}
                             state={item.state}
                         />
@@ -109,7 +125,8 @@ export default function Home() {
                 <QuestPopupUnlocked
                     open={activeSquare !== null}
                     squareNumber={activeSquare}
-                    initialValue={activeSquare !== null ? activeSquare.toString() : ""}
+                    question={activeQuest?.question ?? ""}
+                    initialValue=""
                     onConfirm={handleConfirm}
                     onCancel={() => {
                         setActiveSquare(null);
