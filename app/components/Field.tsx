@@ -6,7 +6,7 @@ const PALETTE = {
     ring: "ring-pink-900/20",
 };
 
-interface QuestSquareProps {
+interface FieldProps {
     number: number;
     onClick: (state: State) => void;
     index: number;
@@ -14,7 +14,7 @@ interface QuestSquareProps {
     state: State;
 }
 
-export default function QuestSquare({ number, onClick, index, state, solvedValue }: QuestSquareProps) {
+export default function Field({ number, onClick, index, state, solvedValue }: FieldProps) {
     return (
         <div style={{ animationDelay: `${index * 30}ms` }} className='relative z-0 animate-[fadeUp_0.5s_ease-out_both] hover:z-50'>
             <button
