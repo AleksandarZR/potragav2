@@ -30,6 +30,10 @@ function isStoredFieldState(value: unknown): value is StoredFieldState {
     );
 }
 
+/**
+ * Reads field data from local storage or returns the default data.
+ * @returns void
+ */
 function getFieldDataSnapshot() {
     if (fieldDataSnapshot !== null) return fieldDataSnapshot;
 
@@ -72,6 +76,9 @@ function subscribeToFieldData(listener: () => void) {
     };
 }
 
+/**Updates the field data and saves it to local storage.
+ * @param nextData The updated field data.
+ */
 function updateFieldData(nextData: typeof data) {
     fieldDataSnapshot = nextData;
     try {
@@ -119,9 +126,7 @@ export default function Home() {
         return true;
     };
 
-    const handleReset = async () => {
-       
-    };
+    const handleReset = async () => {};
 
     return (
         <div className='relative flex min-h-screen flex-col items-center overflow-hidden px-4 py-10 sm:py-14'>
@@ -174,7 +179,7 @@ export default function Home() {
                     open={activeFieldNumber !== null}
                     squareNumber={activeFieldNumber}
                     question={activeField?.question ?? ""}
-                    initialValue=""
+                    initialValue=''
                     onConfirm={handleConfirm}
                     onCancel={() => {
                         setActiveFieldNumber(null);
