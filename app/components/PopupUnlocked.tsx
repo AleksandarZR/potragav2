@@ -54,7 +54,7 @@ export default function QuestPopup({ open, squareNumber, question, initialValue,
                     </button>
 
                     <h2 className='bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-xl font-bold text-transparent'>
-                        Square {squareNumber}
+                        Polje {squareNumber}
                     </h2>
                     <p className='mt-1 text-sm text-indigo-200/80'>{question}</p>
 
@@ -67,7 +67,7 @@ export default function QuestPopup({ open, squareNumber, question, initialValue,
                             setError(null);
                         }}
                         onKeyDown={handleKeyDown}
-                        placeholder='Type something...'
+                        placeholder='Upiši nešto...'
                         className='mt-4 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-white placeholder-indigo-300/50 shadow-inner backdrop-blur transition-all duration-200 outline-none focus:border-fuchsia-400/60 focus:bg-white/15 focus:ring-2 focus:ring-fuchsia-400/40'
                     />
                     {error && <p className='mt-2 text-sm text-rose-300' role='alert'>{error}</p>}
@@ -78,7 +78,7 @@ export default function QuestPopup({ open, squareNumber, question, initialValue,
                             onClick={onCancel}
                             className='rounded-xl border border-white/20 bg-white/5 px-4 py-2 text-sm font-semibold text-indigo-100 shadow-sm backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/15 hover:shadow active:translate-y-0'
                         >
-                            Cancel
+                            Otkaži
                         </button>
                         <button
                             type='button'
