@@ -90,6 +90,17 @@ function updateFieldData(nextData: typeof data) {
     fieldStateListeners.forEach((notify) => notify());
 }
 
+function resetFieldData() {
+    try {
+        window.localStorage.removeItem(FIELD_STATES_STORAGE_KEY);
+    } catch (error) {
+        console.error("Could not remove quest field states from local storage.", error);
+    }
+
+    fieldDataSnapshot = data;
+    fieldStateListeners.forEach((notify) => notify());
+}
+
 export default function Home() {
     const dataArray = useSyncExternalStore(subscribeToFieldData, getFieldDataSnapshot, () => data);
     const [activeFieldNumber, setActiveFieldNumber] = useState<number | null>(null);
@@ -126,10 +137,14 @@ export default function Home() {
         return true;
     };
 
-    const handleReset = async () => {};
+    const handleReset = () => {
+        resetFieldData();
+        setActiveFieldNumber(null);
+        setActiveFieldState(null);
+    };
 
     return (
-        <div className='relative flex min-h-screen flex-col items-center overflow-hidden px-4 py-10 sm:py-14'>
+        <div className='relative flex min-h-screen flex-col items-center overflow-hidden px-14 py-10 sm:py-14'>
             <div className='absolute inset-0 quest-background' />
 
             <header className='relative z-10 mb-8 text-center sm:mb-10'>
