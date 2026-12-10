@@ -38,26 +38,9 @@ export default function QuestPopupLocked({ open, squareNumber, onCancel }: Quest
                     </button>
 
                     <h2 className='bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-xl font-bold text-transparent'>
-                        Square {squareNumber}
+                        Polje {squareNumber}
                     </h2>
-                    <p className='mt-1 text-sm text-indigo-200/80'>Enter text for this square.</p>
-
-                    {/* <div className='mt-6 flex justify-end gap-3'>
-                         <button
-                            type='button'
-                            onClick={onCancel}
-                            className='rounded-xl border border-white/20 bg-white/5 px-4 py-2 text-sm font-semibold text-indigo-100 shadow-sm backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/15 hover:shadow active:translate-y-0'
-                        >
-                            Cancel
-                        </button> 
-                        <button
-                            type='button'
-                            onClick={() => onCancel()}
-                            className='rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-2 text-sm font-bold text-white shadow-[0_6px_20px_-4px_rgba(251,146,60,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-md active:translate-y-0'
-                        >
-                            OK
-                        </button> 
-                    </div>*/}
+                    <p className='mt-1 text-sm text-indigo-200/80'>Polje je zaključano. <br/>Reši prethodna polja da otključaš ovo.</p>
                 </div>
             </div>
         </div>

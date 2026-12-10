@@ -29,7 +29,7 @@ export default function QuestSquare({ number, onClick, index, state, question, a
             >
                 <span className='absolute inset-0 rounded-2xl bg-gradient-to-t from-black/20 to-white/20 opacity-60 transition-opacity duration-300 group-hover:opacity-30' />
                 <span className='relative flex h-full w-full items-center justify-center text-6xl font-extrabold text-white [text-shadow:0_2px_6px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-110 sm:text-4xl'>
-                    {state === State.LOCKED ? number : solvedValue}
+                    {(state === State.LOCKED || state === State.UNLOCKED) ? number : solvedValue}
                 </span>
             </button>
         </div>

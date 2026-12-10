@@ -2,64 +2,17 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Crown } from "lucide-react";
-//import { getSupabase } from "@/lib/supabase";
-//import { State } from "@/app/enums/State";
-import QuestPopup from "@/app/components/QuestPopup";
+import QuestPopupUnlocked from "@/app/components/QuestPopupUnlocked";
 import ResetButton from "@/app/components/ResetButton";
 import QuestPopupLocked from "@/app/components/QuestPopupLocked";
 import data from "@/app/models/data";
 import QuestSquare from "./components/QuestSquare";
 import { State } from "@/app/enums/State";
-
-const SQUARE_COUNT = 20;
-
-interface SquareRow {
-    number: number;
-    text: string;
-}
+import QuestPopupSolved from "./components/QuestPopupSolved";
 
 export default function Home() {
-    const [texts, setTexts] = useState<Record<number, string>>({});
     const [activeSquare, setActiveSquare] = useState<number | null>(null);
     const [activeSquareState, setActiveSquareState] = useState<State | null>(null);
-    //const [saving, setSaving] = useState(false);
-
-    // const data = [
-    //     { number: 1, text: "Sample text for square 1" },
-    //     { number: 2, text: "Sample text for square 2" },
-    //     { number: 3, text: "Sample text for square 3" },
-    //     { number: 4, text: "Sample text for square 1" },
-    //     { number: 5, text: "Sample text for square 2" },
-    //     { number: 6, text: "Sample text for square 3" },
-    //     { number: 7, text: "Sample text for square 1" },
-    //     { number: 8, text: "Sample text for square 2" },
-    //     { number: 9, text: "Sample text for square 3" },
-    //     { number: 10, text: "Sample text for square 1" },
-    //     { number: 11, text: "Sample text for square 2" },
-    //     { number: 12, text: "Sample text for square 3" },
-    //     { number: 13, text: "Sample text for square 1" },
-    //     { number: 14, text: "Sample text for square 2" },
-    //     { number: 15, text: "Sample text for square 3" },
-    //     { number: 16, text: "Sample text for square 1" },
-    //     { number: 17, text: "Sample text for square 2" },
-    //     { number: 18, text: "Sample text for square 3" },
-    //     { number: 19, text: "Sample text for square 1" },
-    //     { number: 20, text: "Sample text for square 2" },
-    // ];
-
-    // useEffect(() => {
-    //     console.log("Initialize called");
-
-    //     let arrayState: Array<FieldState> | null = localStorageGetState();
-
-    //     if (arrayState === null) {
-    //         localStorageSetState();
-    //     } else {
-    //         localStorageStatePotraga26 = arrayState;
-    //         updateNumbers();
-    //     }
-        
-    // });
 
     // const load = useCallback(async () => {
     //     const { data, error } = await getSupabase().from("squares").select("number, text");
@@ -128,7 +81,7 @@ export default function Home() {
                             index={item.id}
                             onClick={(state) => {
                                 setActiveSquare(item.id);
-                                setActiveSquareState(state);
+                                setActiveSquareState(item.state);
                             }}
                             answerExpected={item.answerExpected}
                             question={item.question}
@@ -140,7 +93,7 @@ export default function Home() {
             </main>
 
             <footer className='relative z-10 mt-10 sm:mt-14'>
-                <ResetButton onReset={handleReset}  />
+                <ResetButton onReset={handleReset} />
             </footer>
 
             {activeSquareState === State.LOCKED ? (
@@ -152,18 +105,27 @@ export default function Home() {
                         setActiveSquareState(null);
                     }}
                 />
-            ) : (
-                <QuestPopup
+            ) : activeSquareState === State.UNLOCKED ? (
+                <QuestPopupUnlocked
                     open={activeSquare !== null}
                     squareNumber={activeSquare}
-                    initialValue={activeSquare !== null ? (texts[activeSquare] ?? "") : ""}
+                    initialValue={activeSquare !== null ? activeSquare.toString() : ""}
                     onConfirm={handleConfirm}
                     onCancel={() => {
                         setActiveSquare(null);
                         setActiveSquareState(null);
                     }}
                 />
-            )}
+            ) : activeSquareState === State.SOLVED ? (
+                <QuestPopupSolved
+                    open={activeSquare !== null}
+                    squareNumber={activeSquare}
+                    onCancel={() => {
+                        setActiveSquare(null);
+                        setActiveSquareState(null);
+                    }}
+                />
+            ) : null}
         </div>
     );
 }
