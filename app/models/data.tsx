@@ -12,7 +12,7 @@ const data = [
     },
     {
         id: 2,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["2"],
         //imageURL: "images/02a.jpg",
         solvedValue: "Lokacija za pitanje pod 3",
@@ -20,7 +20,7 @@ const data = [
     },
     {
         id: 3,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["3"],
         //imageURL: "images/03a.png",
         solvedValue: "Lokacija za pitanje pod 4",
@@ -28,7 +28,7 @@ const data = [
     },
     {
         id: 4,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["4"],
         //imageURL: "images/04a.jpg",
         solvedValue: "Lokacija za pitanje pod 5",
@@ -36,7 +36,7 @@ const data = [
     },
     {
         id: 5,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["5"],
         //imageURL: "images/05a.png",
         solvedValue: "Lokacija za pitanje pod 6",
@@ -44,7 +44,7 @@ const data = [
     },
     {
         id: 6,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["6"],
         //imageURL: "images/06a.png",
         solvedValue: "Lokacija za pitanje pod 7",
@@ -52,7 +52,7 @@ const data = [
     },
     {
         id: 7,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["7"],
         //imageURL: "images/07a.png",
         solvedValue: "Lokacija za pitanje pod 8",
@@ -60,7 +60,7 @@ const data = [
     },
     {
         id: 8,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["8"],
         //imageURL: "images/08a.png",
         solvedValue: "Lokacija za pitanje pod 9",
@@ -68,7 +68,7 @@ const data = [
     },
     {
         id: 9,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["9"],
         //imageURL: "images/09a.png",
         solvedValue: "Lokacija za pitanje pod 10",
@@ -76,7 +76,7 @@ const data = [
     },
     {
         id: 10,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["10"],
         //imageURL: "images/13a.png",
         solvedValue: "Lokacija za pitanje pod 11",
@@ -84,7 +84,7 @@ const data = [
     },
     {
         id: 11,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["11"],
         //imageURL: "images/11a.jpg",
         solvedValue: "Lokacija za pitanje pod 12",
@@ -92,7 +92,7 @@ const data = [
     },
     {
         id: 12,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["12"],
         //imageURL: "images/12a.png",
         solvedValue: "Lokacija za pitanje pod 13",
@@ -100,7 +100,7 @@ const data = [
     },
     {
         id: 13,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["13"],
         //imageURL: "images/13a.png",
         solvedValue: "Lokacija za pitanje pod 14",
@@ -108,7 +108,7 @@ const data = [
     },
     {
         id: 14,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["14"],
         //imageURL: "images/14a.jpg",
         solvedValue: "Lokacija za pitanje pod 15",
@@ -116,7 +116,7 @@ const data = [
     },
     {
         id: 15,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["15"],
         //imageURL: "images/15a.png",
         solvedValue: "Lokacija za pitanje pod 16",
@@ -124,7 +124,7 @@ const data = [
     },
     {
         id: 16,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["16"],
         //imageURL: "images/11a.jpg",
         solvedValue: "Lokacija za pitanje pod 17",
@@ -132,7 +132,7 @@ const data = [
     },
     {
         id: 17,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["17"],
         //imageURL: "images/12a.png",
         solvedValue: "Lokacija za pitanje pod 18",
@@ -140,7 +140,7 @@ const data = [
     },
     {
         id: 18,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["18"],
         //imageURL: "images/13a.png",
         solvedValue: "Lokacija za pitanje pod 19",
@@ -148,7 +148,7 @@ const data = [
     },
     {
         id: 19,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["19"],
         //imageURL: "images/14a.jpg",
         solvedValue: "Lokacija za pitanje pod 20",
@@ -156,7 +156,7 @@ const data = [
     },
     {
         id: 20,
-        question: "Upiši odgovor na pitanje!",
+        question: "Upiši odgovor na pronađeno pitanje!",
         answerExpected: ["20"],
         //imageURL: "images/15a.png",
         solvedValue: "Bravo! Pokupi svoju nagradu kod nastavnice!",
