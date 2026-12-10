@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { Crown } from "lucide-react";
-import QuestPopupUnlocked from "@/app/components/QuestPopupUnlocked";
+import QuestPopupUnlocked from "@/app/components/PopupUnlocked";
 import ResetButton from "@/app/components/ResetButton";
-import QuestPopupLocked from "@/app/components/QuestPopupLocked";
+import QuestPopupLocked from "@/app/components/PopupLocked";
 import data from "@/app/models/data";
-import QuestSquare from "./components/QuestSquare";
+import QuestSquare from "./components/Field";
 import { State } from "@/app/enums/State";
-import QuestPopupSolved from "./components/QuestPopupSolved";
+import QuestPopupSolved from "./components/PopupSolved";
 
 export default function Home() {
     const [questData, setQuestData] = useState(data);
