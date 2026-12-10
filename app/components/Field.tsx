@@ -16,7 +16,7 @@ interface QuestSquareProps {
 
 export default function QuestSquare({ number, onClick, index, state, solvedValue }: QuestSquareProps) {
     return (
-        <div style={{ animationDelay: `${index * 30}ms` }} className='animate-[fadeUp_0.5s_ease-out_both]'>
+        <div style={{ animationDelay: `${index * 30}ms` }} className='relative z-0 animate-[fadeUp_0.5s_ease-out_both] hover:z-50'>
             <button
                 type='button'
                 onClick={() => onClick(state)}
