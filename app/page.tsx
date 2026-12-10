@@ -153,8 +153,19 @@ export default function Home() {
                     <span>Započni Avanturu</span>
                     <Crown className='h-4 w-4' />
                 </div>
-                <h1 className='bg-gradient-to-b from-slate-900 to-slate-500 bg-clip-text text-5xl leading-tight font-extrabold tracking-tight text-transparent sm:text-6xl'>
-                    Potraga
+                <h1
+                    aria-label='Potraga'
+                    className='quest-title text-5xl leading-tight font-extrabold tracking-tight sm:text-6xl'
+                >
+                    {"Potraga".split("").map((letter, index) => (
+                        <span
+                            key={`${letter}-${index}`}
+                            aria-hidden='true'
+                            className='quest-title-letter bg-gradient-to-b from-slate-900 to-slate-500 bg-clip-text text-transparent'
+                        >
+                            {letter}
+                        </span>
+                    ))}
                 </h1>
             </header>
 
