@@ -40,7 +40,7 @@ export default function QuestPopupLocked({ open, squareNumber, onCancel }: Quest
                     <h2 className='bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-xl font-bold text-transparent'>
                         Polje {squareNumber}
                     </h2>
-                    <p className='mt-1 text-sm text-indigo-200/80'>Polje je zaključano. <br/>Reši prethodna polja da otključaš ovo.</p>
+                    <p className='mt-5 text-sm text-indigo-200/80'>Polje je zaključano. <br/>Reši prethodna polja da otključaš ovo.</p>
                 </div>
             </div>
         </div>
