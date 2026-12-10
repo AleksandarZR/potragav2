@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Crown } from "lucide-react";
 import PopupLocked from "@/app/components/PopupLocked";
 import PopupUnlocked from "@/app/components/PopupUnlocked";
@@ -10,8 +10,81 @@ import data from "@/app/models/data";
 import Field from "@/app/components/Field";
 import { State } from "@/app/enums/State";
 
+const FIELD_STATES_STORAGE_KEY = "potraga-field-states";
+const fieldStateListeners = new Set<() => void>();
+let fieldDataSnapshot: typeof data | null = null;
+
+interface StoredFieldState {
+    id: number;
+    state: State;
+}
+
+function isStoredFieldState(value: unknown): value is StoredFieldState {
+    if (typeof value !== "object" || value === null) return false;
+
+    const fieldState = value as Record<string, unknown>;
+    return (
+        typeof fieldState.id === "number" &&
+        Number.isInteger(fieldState.id) &&
+        Object.values(State).some((state) => state === fieldState.state)
+    );
+}
+
+function getFieldDataSnapshot() {
+    if (fieldDataSnapshot !== null) return fieldDataSnapshot;
+
+    let restoredData = data;
+    try {
+        const storedValue = window.localStorage.getItem(FIELD_STATES_STORAGE_KEY);
+        if (storedValue) {
+            const parsedValue: unknown = JSON.parse(storedValue);
+            if (!Array.isArray(parsedValue) || !parsedValue.every(isStoredFieldState)) {
+                throw new Error("Stored field states must be an array of { id, state } objects.");
+            }
+
+            if (parsedValue.length > 0) {
+                const storedStates = new Map(parsedValue.map(({ id, state }) => [id, state]));
+                restoredData = data.map((item) => {
+                    const storedState = storedStates.get(item.id);
+                    return storedState ? { ...item, state: storedState } : item;
+                });
+            }
+        }
+    } catch (error) {
+        console.error("Could not load quest field states from local storage.", error);
+    }
+
+    fieldDataSnapshot = restoredData;
+    return fieldDataSnapshot;
+}
+
+function subscribeToFieldData(listener: () => void) {
+    fieldStateListeners.add(listener);
+    const handleStorageChange = () => {
+        fieldDataSnapshot = null;
+        fieldStateListeners.forEach((notify) => notify());
+    };
+    window.addEventListener("storage", handleStorageChange);
+
+    return () => {
+        fieldStateListeners.delete(listener);
+        window.removeEventListener("storage", handleStorageChange);
+    };
+}
+
+function updateFieldData(nextData: typeof data) {
+    fieldDataSnapshot = nextData;
+    try {
+        const fieldStates: StoredFieldState[] = nextData.map(({ id, state }) => ({ id, state }));
+        window.localStorage.setItem(FIELD_STATES_STORAGE_KEY, JSON.stringify(fieldStates));
+    } catch (error) {
+        console.error("Could not save quest field states to local storage.", error);
+    }
+    fieldStateListeners.forEach((notify) => notify());
+}
+
 export default function Home() {
-    const [dataArray, setDataArray] = useState(data);
+    const dataArray = useSyncExternalStore(subscribeToFieldData, getFieldDataSnapshot, () => data);
     const [activeFieldNumber, setActiveFieldNumber] = useState<number | null>(null);
     const [activeFieldState, setActiveFieldState] = useState<State | null>(null);
 
@@ -32,8 +105,8 @@ export default function Home() {
         }
 
         const nextQuestId = dataArray[activeIndex + 1]?.id;
-        setDataArray((currentData) =>
-            currentData.map((item) => {
+        updateFieldData(
+            dataArray.map((item) => {
                 if (item.id === activeFieldNumber) return { ...item, state: State.SOLVED };
                 if (item.id === nextQuestId && item.state === State.LOCKED) {
                     return { ...item, state: State.UNLOCKED };
