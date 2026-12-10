@@ -88,20 +88,20 @@ export default function Home() {
     return (
         <div className='relative flex min-h-screen flex-col items-center overflow-hidden px-4 py-10 sm:py-14'>
             <div className='absolute inset-0 quest-background' />
-            <div className='absolute inset-0 overflow-hidden'>
+            {/* <div className='absolute inset-0 overflow-hidden'>
                 <div className='absolute -top-24 -left-24 h-96 w-96 rounded-full bg-amber-400/70 blur-3xl animate-[drift_14s_ease-in-out_infinite]' />
                 <div className='absolute top-1/3 -right-24 h-[28rem] w-[28rem] rounded-full bg-yellow-500/60 blur-3xl animate-[drift_18s_ease-in-out_infinite_reverse]' />
                 <div className='absolute -bottom-32 left-1/4 h-96 w-96 rounded-full bg-amber-300/80 blur-3xl animate-[drift_22s_ease-in-out_infinite]' />
-            </div>
+            </div> */}
 
             <header className='relative z-10 mb-8 text-center sm:mb-10'>
                 <div className='mb-3 flex items-center justify-center gap-2 text-sm font-medium uppercase tracking-widest text-blue-700/70'>
                     <Crown className='h-4 w-4' />
-                    <span>Adventure Awaits</span>
+                    <span>Započni Avanturu</span>
                     <Crown className='h-4 w-4' />
                 </div>
-                <h1 className='bg-gradient-to-b from-slate-900 to-slate-600 bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-6xl'>
-                    The Quest
+                <h1 className='bg-gradient-to-b from-slate-900 to-slate-500 bg-clip-text text-5xl leading-tight font-extrabold tracking-tight text-transparent sm:text-6xl'>
+                    Potraga
                 </h1>
             </header>
 
