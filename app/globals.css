@@ -136,11 +136,11 @@
 }
 
 .sherlock-spin-clockwise {
-    animation: sherlockSpinClockwise 500ms ease-in-out;
+    animation: sherlockSpinClockwise 400ms ease-in-out;
 }
 
 .sherlock-spin-counterclockwise {
-    animation: sherlockSpinCounterclockwise 500ms ease-in-out;
+    animation: sherlockSpinCounterclockwise 400ms ease-in-out;
 }
 
 @keyframes sherlockSpinClockwise {
