@@ -11,17 +11,17 @@ import Field from "@/app/components/Field";
 import { State } from "@/app/enums/State";
 
 export default function Home() {
-    const [questData, setQuestData] = useState(data);
+    const [dataArray, setDataArray] = useState(data);
     const [activeFieldNumber, setActiveFieldNumber] = useState<number | null>(null);
     const [activeFieldState, setActiveFieldState] = useState<State | null>(null);
 
-    const activeQuest = questData.find((item) => item.id === activeFieldNumber);
+    const activeField = dataArray.find((item) => item.id === activeFieldNumber);
 
     const handleConfirm = (value: string) => {
         if (activeFieldNumber === null || activeFieldState !== State.UNLOCKED) return false;
 
-        const activeIndex = questData.findIndex((item) => item.id === activeFieldNumber);
-        const currentQuest = questData[activeIndex];
+        const activeIndex = dataArray.findIndex((item) => item.id === activeFieldNumber);
+        const currentQuest = dataArray[activeIndex];
         const normalizedAnswer = value.trim().toLowerCase();
 
         if (
@@ -31,8 +31,8 @@ export default function Home() {
             return false;
         }
 
-        const nextQuestId = questData[activeIndex + 1]?.id;
-        setQuestData((currentData) =>
+        const nextQuestId = dataArray[activeIndex + 1]?.id;
+        setDataArray((currentData) =>
             currentData.map((item) => {
                 if (item.id === activeFieldNumber) return { ...item, state: State.SOLVED };
                 if (item.id === nextQuestId && item.state === State.LOCKED) {
@@ -67,7 +67,7 @@ export default function Home() {
 
             <main className='relative z-10 w-full max-w-3xl flex-1'>
                 <div className='grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5 lg:grid-cols-5'>
-                    {questData.map((item) => (
+                    {dataArray.map((item) => (
                         <Field
                             key={item.id}
                             number={item.id}
@@ -100,7 +100,7 @@ export default function Home() {
                 <PopupUnlocked
                     open={activeFieldNumber !== null}
                     squareNumber={activeFieldNumber}
-                    question={activeQuest?.question ?? ""}
+                    question={activeField?.question ?? ""}
                     initialValue=""
                     onConfirm={handleConfirm}
                     onCancel={() => {
