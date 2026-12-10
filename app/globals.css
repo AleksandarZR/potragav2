@@ -127,40 +127,72 @@
     }
 }
 
+.quest-title-text {
+    display: inline-block;
+}
+
 .quest-title-letter {
     display: inline-block;
 }
 
-.quest-title:is(:hover, :focus-visible) .quest-title-letter {
+.sherlock-spin-clockwise {
+    animation: sherlockSpinClockwise 500ms ease-in-out;
+}
+
+.sherlock-spin-counterclockwise {
+    animation: sherlockSpinCounterclockwise 500ms ease-in-out;
+}
+
+@keyframes sherlockSpinClockwise {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes sherlockSpinCounterclockwise {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+.quest-title-text:is(:hover, :focus-visible) .quest-title-letter {
     animation: titleWave 700ms ease-in-out both;
 }
 
-.quest-title:is(:hover, :focus-visible) .quest-title-letter:nth-child(2) {
+.quest-title-text:is(:hover, :focus-visible) .quest-title-letter:nth-child(2) {
     animation-delay: 50ms;
 }
 
-.quest-title:is(:hover, :focus-visible) .quest-title-letter:nth-child(3) {
+.quest-title-text:is(:hover, :focus-visible) .quest-title-letter:nth-child(3) {
     animation-delay: 100ms;
 }
 
-.quest-title:is(:hover, :focus-visible) .quest-title-letter:nth-child(4) {
+.quest-title-text:is(:hover, :focus-visible) .quest-title-letter:nth-child(4) {
     animation-delay: 150ms;
 }
 
-.quest-title:is(:hover, :focus-visible) .quest-title-letter:nth-child(5) {
+.quest-title-text:is(:hover, :focus-visible) .quest-title-letter:nth-child(5) {
     animation-delay: 200ms;
 }
 
-.quest-title:is(:hover, :focus-visible) .quest-title-letter:nth-child(6) {
+.quest-title-text:is(:hover, :focus-visible) .quest-title-letter:nth-child(6) {
     animation-delay: 250ms;
 }
 
-.quest-title:is(:hover, :focus-visible) .quest-title-letter:nth-child(7) {
+.quest-title-text:is(:hover, :focus-visible) .quest-title-letter:nth-child(7) {
     animation-delay: 300ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .quest-title:is(:hover, :focus-visible) .quest-title-letter {
+    .quest-title-text:is(:hover, :focus-visible) .quest-title-letter {
         animation: none;
     }
 }

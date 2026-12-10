@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { Crown } from "lucide-react";
 import PopupLocked from "@/app/components/PopupLocked";
 import PopupUnlocked from "@/app/components/PopupUnlocked";
+import SherlockSVG2 from "@/app/components/SherlockSVG2";
 import ResetButton from "@/app/components/ResetButton";
 import PopupSolved from "@/app/components/PopupSolved";
 import data from "@/app/models/data";
@@ -155,17 +156,21 @@ export default function Home() {
                 </div>
                 <h1
                     aria-label='Potraga'
-                    className='quest-title text-5xl leading-tight font-extrabold tracking-tight sm:text-6xl'
+                    className='quest-title flex items-center justify-center gap-2 text-5xl leading-tight font-extrabold tracking-tight sm:text-6xl'
                 >
-                    {"Potraga".split("").map((letter, index) => (
-                        <span
-                            key={`${letter}-${index}`}
-                            aria-hidden='true'
-                            className='quest-title-letter bg-gradient-to-b from-slate-900 to-slate-500 bg-clip-text text-transparent'
-                        >
-                            {letter}
-                        </span>
-                    ))}
+                    <SherlockSVG2 mirrored direction="clockwise" />
+                    <span className='quest-title-text'>
+                        {"Potraga".split("").map((letter, index) => (
+                            <span
+                                key={`${letter}-${index}`}
+                                aria-hidden='true'
+                                className='quest-title-letter bg-gradient-to-b from-slate-900 to-slate-500 bg-clip-text text-transparent'
+                            >
+                                {letter}
+                            </span>
+                        ))}
+                    </span>
+                    <SherlockSVG2 direction="counterclockwise" />
                 </h1>
             </header>
 
