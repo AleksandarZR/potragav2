@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Crown } from "lucide-react";
 import PopupLocked from "@/app/components/PopupLocked";
 import PopupUnlocked from "@/app/components/PopupUnlocked";
@@ -106,6 +106,54 @@ export default function Home() {
     const dataArray = useSyncExternalStore(subscribeToFieldData, getFieldDataSnapshot, () => data);
     const [activeFieldNumber, setActiveFieldNumber] = useState<number | null>(null);
     const [activeFieldState, setActiveFieldState] = useState<State | null>(null);
+    const [centeredFieldNumber, setCenteredFieldNumber] = useState<number | null>(null);
+
+    useEffect(() => {
+        const mobileQuery = window.matchMedia("(max-width: 767px) and (hover: none)");
+        let frameId: number | null = null;
+
+        const updateCenteredField = () => {
+            frameId = null;
+
+            if (!mobileQuery.matches) {
+                setCenteredFieldNumber(null);
+                return;
+            }
+
+            const viewportCenter = window.innerHeight / 2;
+            let closestFieldNumber: number | null = null;
+            let closestDistance = Number.POSITIVE_INFINITY;
+
+            document.querySelectorAll<HTMLElement>("[data-field-number]").forEach((field) => {
+                const fieldNumber = Number(field.dataset.fieldNumber);
+                const bounds = field.getBoundingClientRect();
+                const distance = Math.abs(bounds.top + bounds.height / 2 - viewportCenter);
+
+                if (distance < closestDistance) {
+                    closestDistance = distance;
+                    closestFieldNumber = fieldNumber;
+                }
+            });
+
+            setCenteredFieldNumber(closestFieldNumber);
+        };
+
+        const scheduleUpdate = () => {
+            if (frameId === null) frameId = window.requestAnimationFrame(updateCenteredField);
+        };
+
+        scheduleUpdate();
+        window.addEventListener("scroll", scheduleUpdate, { passive: true });
+        window.addEventListener("resize", scheduleUpdate);
+        mobileQuery.addEventListener("change", scheduleUpdate);
+
+        return () => {
+            if (frameId !== null) window.cancelAnimationFrame(frameId);
+            window.removeEventListener("scroll", scheduleUpdate);
+            window.removeEventListener("resize", scheduleUpdate);
+            mobileQuery.removeEventListener("change", scheduleUpdate);
+        };
+    }, []);
 
     const activeField = dataArray.find((item) => item.id === activeFieldNumber);
 
@@ -187,6 +235,7 @@ export default function Home() {
                             }}
                             solvedValue={item.solvedValue}
                             state={item.state}
+                            isCentered={centeredFieldNumber === item.id}
                         />
                     ))}
                 </div>

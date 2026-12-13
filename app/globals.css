@@ -127,6 +127,33 @@
     }
 }
 
+@media (width < theme(--breakpoint-md)) and (hover: none) {
+    .field-centered {
+        z-index: 50;
+    }
+
+    .field-centered .field-tile {
+        transform: translateY(-0.75rem) scale(1.18) rotate(7deg);
+        box-shadow:
+            0 0 0 2px rgb(255 255 255 / 60%),
+            0 40px 70px -8px rgba(15, 23, 42, 0.55),
+            0 20px 30px -10px rgba(15, 23, 42, 0.4);
+        filter: brightness(1.1);
+    }
+
+    .field-centered .field-tile:active {
+        transform: translateY(0) scale(0.95) rotate(0);
+    }
+
+    .field-centered .field-tile > span:first-child {
+        opacity: 0.3;
+    }
+
+    .field-centered .field-tile > span:last-child {
+        transform: scale(1.1);
+    }
+}
+
 .quest-title-text {
     display: inline-block;
 }
